@@ -1,0 +1,109 @@
+{{define "content"}}
+<div class="max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+        <h1 class="text-4xl font-bold mb-4">Bibliothèque Numérique</h1>
+        <p class="text-gray-600">
+            Accédez aux ressources partagées par vos confrères.
+        </p>
+        {{if .IsLoggedIn}}
+        <a
+            href="/submit"
+            class="mt-6 inline-block bg-blue-600 text-white px-8 py-3 rounded-full font-bold shadow-lg hover:bg-blue-700 transition"
+        >
+            + Déposer une présentation
+        </a>
+        {{end}}
+    </div>
+
+    <section class="grid gap-8 grid-cols-1 md:grid-cols-2">
+        <!-- Card: Bibliographie -->
+        <a
+            href="/bibliotheque/bibliographie"
+            class="group bg-white border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition"
+        >
+            <div
+                class="h-48 bg-white flex items-center justify-center overflow-hidden"
+            >
+                <img
+                    src="/static/bibliographie.webp"
+                    class="h-full object-cover transition duration-500"
+                />
+            </div>
+            <div class="p-6">
+                <h3 class="text-2xl font-bold text-gray-900">
+                    Séances Bibliographie
+                </h3>
+                <p class="text-gray-600 mt-2">
+                    Consulter les présentations et les documents des séances
+                    hebdomadaires.
+                </p>
+            </div>
+        </a>
+
+        <!-- Card: Veille -->
+        <a
+            href="/bibliotheque/veille-sanitaire"
+            class="group bg-white border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition"
+        >
+            <div
+                class="h-48 bg-white flex items-center justify-center overflow-hidden"
+            >
+                <img
+                    src="/static/veille.webp"
+                    class="h-full object-cover transition duration-500"
+                />
+            </div>
+            <div class="p-6">
+                <h3 class="text-2xl font-bold text-gray-900">
+                    Veille Sanitaire
+                </h3>
+                <p class="text-gray-600 mt-2">
+                    Bulletins, alertes et rapports de veille sanitaire nationale
+                    et internationale.
+                </p>
+            </div>
+        </a>
+
+        <a
+            href="/bibliotheque/creq"
+            class="group bg-white border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition"
+        >
+            <div class="h-48 bg-white">
+                <img
+                    src="/static/creq.webp"
+                    class="h-full object-cover transition duration-500 mx-auto"
+                />
+            </div>
+            <div class="p-6">
+                <h3 class="text-2xl font-bold text-gray-900">
+                    Productions CReQ
+                </h3>
+                <p class="text-gray-600 mt-2">
+                    Référentiels, protocoles et recommandations rédigés par la
+                    cellule référentiels et qualité.
+                </p>
+            </div>
+        </a>
+
+        <a
+            href="/bibliotheque/numerique"
+            class="group bg-white border rounded-xl overflow-hidden shadow-sm hover:shadow-md transition"
+        >
+            <div class="h-48 bg-white">
+                <img
+                    src="/static/numerique.webp"
+                    class="h-full object-cover transition duration-500 mx-auto"
+                />
+            </div>
+            <div class="p-6">
+                <h3 class="text-2xl font-bold text-gray-900">
+                    Groupe de pédagogie numérique
+                </h3>
+                <p class="text-gray-600 mt-2">
+                    Outils numériques et projets intéractifs
+                </p>
+            </div>
+        </a>
+    </section>
+</div>
+{{end}}

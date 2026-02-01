@@ -1,0 +1,172 @@
+{{ define "content" }}
+<section class="text-gray-600 body-font">
+    <div class="flex flex-col w-full mb-20">
+        <h1
+            class="sm:text-3xl text-2xl font-medium text-center title-font mb-4 text-gray-900"
+        >
+            Collège des Maladies infectieuses, Microbiologie, Parasitologie et
+            Mycologie
+        </h1>
+        <p class="lg:w-2/3 mx-auto leading-relaxed text-base text-center">
+            Bienvenue sur le site web du Collège MIMPM. Ce site est là pour
+            faciliter l'accès aux données et organiser les différents évènements
+            pour les résidents.
+        </p>
+    </div>
+
+    <!-- Main Grid -->
+    <div class="flex flex-wrap -m-4">
+        <!-- Card: Bibliothèque -->
+        <div
+            class="xl:w-1/4 lg:w-1/2 md:w-full px-8 py-6 border-l-2 border-gray-200 border-opacity-60"
+        >
+            <h2
+                class="text-lg sm:text-xl text-gray-900 font-medium title-font mb-2"
+            >
+                Bibliothèque
+            </h2>
+            <p class="leading-relaxed text-base mb-4">
+                Présentations, travaux, articles...
+            </p>
+            <a
+                href="/bibliotheque"
+                class="text-blue-500 inline-flex items-center"
+                >Voir Plus
+                <svg
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    class="w-4 h-4 ml-2"
+                    viewBox="0 0 24 24"
+                >
+                    <path d="M5 12h14M12 5l7 7-7 7"></path>
+                </svg>
+            </a>
+        </div>
+
+        <!-- Card: Q&R -->
+        <div
+            class="xl:w-1/4 lg:w-1/2 md:w-full px-8 py-6 border-l-2 border-gray-200 border-opacity-60"
+        >
+            <h2
+                class="text-lg sm:text-xl text-gray-900 font-medium title-font mb-2"
+            >
+                Questions & Réponses
+            </h2>
+            <p class="leading-relaxed text-base mb-4">
+                Forum pour discuter des questions avec vos confrères.
+            </p>
+            <a
+                href="/questions-reponses"
+                class="text-blue-500 inline-flex items-center"
+                >Voir Plus
+                <svg
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    class="w-4 h-4 ml-2"
+                    viewBox="0 0 24 24"
+                >
+                    <path d="M5 12h14M12 5l7 7-7 7"></path>
+                </svg>
+            </a>
+        </div>
+
+        <!-- Card: Évènements -->
+        <div
+            class="xl:w-1/4 lg:w-1/2 md:w-full px-8 py-6 border-l-2 border-gray-200 border-opacity-60"
+        >
+            <h2
+                class="text-lg sm:text-xl text-gray-900 font-medium title-font mb-2"
+            >
+                Évèvements
+            </h2>
+            <p class="leading-relaxed text-base mb-4">
+                Cours collège, Journées, Conférences...
+            </p>
+            <a href="/evenements" class="text-blue-500 inline-flex items-center"
+                >Voir Plus
+                <svg
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    class="w-4 h-4 ml-2"
+                    viewBox="0 0 24 24"
+                >
+                    <path d="M5 12h14M12 5l7 7-7 7"></path>
+                </svg>
+            </a>
+        </div>
+
+        <!-- Card: Déposer une présentation (Only if Logged In) -->
+        <div
+            class="xl:w-1/4 lg:w-1/2 md:w-full px-8 py-6 border-l-2 border-blue-500 border-opacity-60 bg-blue-50"
+        >
+            <h2
+                class="text-lg sm:text-xl text-blue-900 font-bold title-font mb-2"
+            >
+                Déposer
+            </h2>
+            <p class="leading-relaxed text-base mb-4">
+                Partager vos présentations et articles avec le collège.
+            </p>
+            <a
+                href="/submit"
+                class="text-blue-600 font-bold inline-flex items-center"
+                >Commencer
+                <svg
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    class="w-4 h-4 ml-2"
+                    viewBox="0 0 24 24"
+                >
+                    <path d="M12 4v16m8-8H4"></path>
+                </svg>
+            </a>
+        </div>
+
+        <!-- Card: Administration (Only if Admin) -->
+        {{if .IsAdmin}}
+        <div
+            class="xl:w-1/4 lg:w-1/2 md:w-full px-8 py-6 border-l-2 border-red-500 border-opacity-60 bg-red-50"
+        >
+            <h2
+                class="text-lg sm:text-xl text-red-900 font-bold title-font mb-2"
+            >
+                Administration
+            </h2>
+            <p class="leading-relaxed text-base mb-4">
+                Gérer les membres et visualiser tous les dépôts.
+            </p>
+            <a
+                href="/admin/dashboard"
+                class="text-red-600 font-bold inline-flex items-center"
+                >Accéder
+                <svg
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    class="w-4 h-4 ml-2"
+                    viewBox="0 0 24 24"
+                >
+                    <path
+                        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"
+                    ></path>
+                </svg>
+            </a>
+        </div>
+        {{end}}
+    </div>
+</section>
+{{ end }}

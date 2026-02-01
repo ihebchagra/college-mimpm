@@ -1,0 +1,84 @@
+{{define "content"}}
+<div class="max-w-5xl mx-auto">
+    <div class="flex justify-between items-center mb-8">
+        <h1 class="text-3xl font-bold">Dépôts des résidents</h1>
+        <span
+            class="bg-blue-100 text-blue-800 text-xs font-semibold px-2.5 py-0.5 rounded"
+            >{{len .Submissions}} soumissions</span
+        >
+    </div>
+
+    <div class="grid gap-6">
+        {{range .Submissions}}
+        <div
+            class="bg-white border-2 border-gray-100 rounded-xl p-6 shadow-sm hover:border-blue-200 transition"
+        >
+            <div class="flex flex-col md:flex-row justify-between mb-4 gap-2">
+                <div>
+                    <h2 class="text-xl font-bold text-gray-900">{{.Title}}</h2>
+                    <p class="text-sm text-blue-600 font-medium">
+                        Soumis par : {{.UserFullName}}
+                    </p>
+                </div>
+                <div class="text-right text-xs text-gray-400">
+                    {{.CreatedAt}}
+                </div>
+            </div>
+
+            <div
+                class="bg-gray-50 p-4 rounded-lg mb-4 select-all italic text-gray-700 border-l-4 border-gray-300"
+            >
+                {{if .Description}}{{.Description}}{{else}}Aucune
+                description.{{end}}
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-4">
+                <!-- Files Section -->
+                <div class="space-y-2">
+                    <p class="text-xs font-bold uppercase text-gray-500">
+                        Fichiers joints :
+                    </p>
+                    {{range .Files}}
+                    <div class="flex items-center gap-2">
+                        <a
+                            href="{{.FilePath}}"
+                            target="_blank"
+                            class="bg-white border px-3 py-1.5 rounded text-sm text-blue-700 hover:bg-blue-50 flex-1 truncate"
+                        >
+                            {{.FileName}}
+                        </a>
+                    </div>
+                    {{else}}
+                    <p class="text-xs text-gray-400">Aucun fichier.</p>
+                    {{end}}
+                </div>
+
+                <!-- Links Section -->
+                <div class="space-y-2">
+                    <p class="text-xs font-bold uppercase text-gray-500">
+                        Liens externes :
+                    </p>
+                    {{range .Links}}
+                    <a
+                        href="{{.URL}}"
+                        target="_blank"
+                        class="block bg-white border px-3 py-1.5 rounded text-sm text-green-700 hover:bg-green-50 truncate"
+                    >
+                        {{.URL}}
+                    </a>
+                    {{else}}
+                    <p class="text-xs text-gray-400">Aucun lien.</p>
+                    {{end}}
+                </div>
+            </div>
+        </div>
+        {{else}}
+        <div
+            class="text-center py-20 bg-gray-50 rounded-xl border-2 border-dashed"
+        >
+            <p class="text-gray-500">Aucun dépôt pour le moment.</p>
+        </div>
+        {{end}}
+    </div>
+</div>
+{{end}}

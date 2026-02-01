@@ -1,0 +1,102 @@
+{{define "content"}}
+<div class="max-w-4xl mx-auto">
+    <div class="flex justify-between items-center mb-8">
+        <h1 class="text-3xl font-bold">Forum Questions & Réponses</h1>
+        {{if .IsLoggedIn}}
+        <button
+            onclick="
+                document.getElementById('askModal').classList.remove('hidden')
+            "
+            class="bg-blue-600 text-white px-4 py-2 rounded-md"
+        >
+            Poser une question
+        </button>
+        {{end}}
+    </div>
+
+    <form action="/questions-reponses" method="GET" class="mb-8 flex gap-2">
+        <input
+            type="text"
+            name="search"
+            value="{{.Search}}"
+            placeholder="Rechercher..."
+            class="flex-1 p-2 border rounded"
+        />
+        <button type="submit" class="bg-gray-200 px-4 py-2 rounded">
+            Chercher
+        </button>
+    </form>
+
+    <div class="space-y-4">
+        {{range .Questions}}
+        <div class="bg-white p-6 border rounded-lg shadow-sm">
+            <div class="flex justify-between">
+                <a
+                    href="/question/view?id={{.ID}}"
+                    class="text-xl font-bold text-blue-600"
+                    >{{.Title}}</a
+                >
+                <span class="text-xs text-gray-400"
+                    >{{.AnswerCount}} réponses</span
+                >
+            </div>
+            <p class="text-gray-600 mt-2">{{.Content}}</p>
+            <div class="mt-4 text-xs text-gray-400">
+                Par <b>{{.UserFullName}}</b> • {{.CreatedAt}}
+            </div>
+        </div>
+        {{else}}
+        <p class="text-center text-gray-500">Aucune question.</p>
+        {{end}}
+    </div>
+</div>
+
+<!-- Modal remains mostly same but ensure the form is correct -->
+<div
+    id="askModal"
+    class="hidden fixed inset-0 z-50 bg-gray-900 bg-opacity-50 flex items-center justify-center"
+>
+    <div class="bg-white p-8 rounded-lg max-w-lg w-full">
+        <h2 class="text-xl font-bold mb-4">Nouvelle Question</h2>
+        <form action="/ask" method="POST">
+            <input
+                type="text"
+                name="title"
+                placeholder="Titre"
+                class="w-full border p-2 mb-4 rounded"
+                required
+            />
+            <textarea
+                name="content"
+                rows="4"
+                placeholder="Détails..."
+                class="w-full border p-2 mb-4 rounded"
+                required
+            ></textarea>
+            <div class="flex items-center mb-4">
+                <input type="checkbox" name="anonymous" id="anon" />
+                <label for="anon" class="ml-2 text-sm">Rester anonyme</label>
+            </div>
+            <div class="flex justify-end gap-2">
+                <button
+                    type="button"
+                    onclick="
+                        document
+                            .getElementById('askModal')
+                            .classList.add('hidden')
+                    "
+                    class="px-4 py-2 border rounded"
+                >
+                    Annuler
+                </button>
+                <button
+                    type="submit"
+                    class="px-4 py-2 bg-blue-600 text-white rounded"
+                >
+                    Publier
+                </button>
+            </div>
+        </form>
+    </div>
+</div>
+{{end}}

@@ -1,0 +1,6 @@
+.env
+.rsyncignore
+tmp/
+college.db
+output.css
+college-mimpm

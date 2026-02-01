@@ -1,0 +1,80 @@
+{{define "content"}}
+<div class="max-w-2xl mx-auto bg-white p-8 rounded-lg border">
+    <h1 class="text-2xl font-bold mb-6">Déposer une présentation</h1>
+
+    <form action="/submit" method="POST" enctype="multipart/form-data">
+        <div class="mb-4">
+            <label class="block text-sm font-medium mb-1"
+                >Titre de la présentation</label
+            >
+            <input
+                type="text"
+                name="title"
+                class="w-full border p-2 rounded"
+                required
+            />
+        </div>
+
+        <div class="mb-4">
+            <label class="block text-sm font-medium mb-1"
+                >Description / Résumé</label
+            >
+            <textarea
+                name="description"
+                rows="3"
+                class="w-full border p-2 rounded"
+            ></textarea>
+        </div>
+
+        <div class="mb-4">
+            <label class="block text-sm font-medium mb-1"
+                >Fichiers (PDF, PPTX, etc. - Plusieurs possibles)</label
+            >
+            <input
+                type="file"
+                name="files"
+                multiple
+                class="w-full text-sm border p-2 rounded-md"
+            />
+        </div>
+
+        <div id="links-container" class="mb-6">
+            <label class="block text-sm font-medium mb-1"
+                >Liens utiles (Articles, Vidéos...)</label
+            >
+            <div class="flex gap-2 mb-2">
+                <input
+                    type="url"
+                    name="links"
+                    placeholder="https://..."
+                    class="flex-1 border p-2 rounded"
+                />
+                <button
+                    type="button"
+                    onclick="addLinkField()"
+                    class="bg-gray-100 px-3 rounded"
+                >
+                    +
+                </button>
+            </div>
+        </div>
+
+        <button
+            type="submit"
+            class="w-full bg-blue-600 text-white py-3 rounded-md font-bold"
+        >
+            Publier dans la bibliothèque
+        </button>
+    </form>
+</div>
+
+<script>
+    function addLinkField() {
+        const container = document.getElementById("links-container");
+        const div = document.createElement("div");
+        div.className = "flex gap-2 mb-2";
+        div.innerHTML = `<input type="url" name="links" placeholder="https://..." class="flex-1 border p-2 rounded">`;
+        container.appendChild(div);
+    }
+</script>
+{{end}}

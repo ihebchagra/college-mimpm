@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>{{.Title}} - Collège MIMPM</title>
+        <link href="/static/output.css" rel="stylesheet" />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400..800;1,400..800&display=swap"
+            rel="stylesheet"
+        />
+        <style>
+            * {
+                font-family: "EB Garamond", serif;
+            }
+        </style>
+        <link
+            rel="icon"
+            type="image/png"
+            href="/static/favicon-96x96.png"
+            sizes="96x96"
+        />
+        <link rel="icon" type="image/svg+xml" href="/static/favicon.svg" />
+        <link rel="shortcut icon" href="/static/favicon.ico" />
+        <link
+            rel="apple-touch-icon"
+            sizes="180x180"
+            href="/static/apple-touch-icon.png"
+        />
+        <meta name="apple-mobile-web-app-title" content="Collège" />
+        <link rel="manifest" href="/static/site.webmanifest" />
+    </head>
+    <body>
+        {{ block "header" .}} {{ end }}
+        <div class="container px-5 py-24 mx-auto">
+            {{ block "content" .}} {{ end }}
+        </div>
+        {{ block "footer" .}} {{end }}
+    </body>
+</html>

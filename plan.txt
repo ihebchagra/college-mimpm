@@ -1,0 +1,14 @@
+college:
+    acceuil
+        newsletter in page d'acceuil
+        liens utiles
+        groupes
+    veille sanitaire in header
+    inscription
+        pour question anonymes
+    bibliothèques
+        présentations
+        conférences
+        bibliographies
+        présentatios
+        productions CREQ
