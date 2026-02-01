@@ -4,3 +4,5 @@ tmp/
 college.db
 output.css
 college-mimpm
+uploads/
+sync.sh
